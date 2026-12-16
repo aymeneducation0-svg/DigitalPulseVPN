@@ -319,16 +319,16 @@ private fun ToolBody(id: String) {
                 GradientButton("$n  ($h)", Icons.Filled.Dns) {
                     val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     cm.setPrimaryClip(ClipData.newPlainText("dns", h)); ctx.toast("Copied $h")
-                    try { ctx.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+                    try { ctx.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {}
                 }
             }
         }
         "teth" -> GradientButton("Open Tethering Settings", Icons.Filled.Share) {
             try {
                 ctx.startActivity(Intent("android.settings.TETHER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 try { ctx.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                catch (_: Exception) { ctx.toast("Not available") }
+                catch (e: Exception) { ctx.toast("Not available") }
             }
         }
         "resp" -> {

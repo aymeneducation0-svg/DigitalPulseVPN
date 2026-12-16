@@ -143,7 +143,7 @@ fun MainShell() {
                     },
                     actions = {
                         IconButton({ dots = true }) { Icon(Icons.Filled.MoreVert, null) }
-                        DropdownMenu(dots, { dots = false }, containerColor = DP.Card) {
+                        DropdownMenu(dots, { dots = false }, modifier = Modifier.background(DP.Card)) {
                             DropdownMenuItem({ Text("Import/Export Config") },
                                 { dots = false; toast("Config: backend coming soon") },
                                 leadingIcon = { Icon(Icons.Filled.SwapVert, null, tint = DP.Accent) })
